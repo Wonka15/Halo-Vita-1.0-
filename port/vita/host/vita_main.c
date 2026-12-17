@@ -928,7 +928,7 @@ int main(int argc, char **argv)
 		mcc = sceIoGetstat(path, &stat) >= 0;
 		snprintf(path, sizeof(path), "%s/data/mcc/halo1/maps/ui.map", vita_folder());
 		mcc_data = sceIoGetstat(path, &stat) >= 0;
-		xita = !own && !mcc && !mcc_data && sceIoGetstat(VITA_XITA_MAPS_ROOT "/ui.map", &stat) >= 0;
+		xita = !own && sceIoGetstat(VITA_XITA_MAPS_ROOT "/ui.map", &stat) >= 0;
 
 		if (own)
 			setenv("HALO_MAPS_ROOT", VITA_DEFAULT_MAPS_ROOT, 0);
