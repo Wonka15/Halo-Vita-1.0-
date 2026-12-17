@@ -6,8 +6,10 @@ targets are outside this fork's development scope.
 
 ## Project baseline
 
-- Preserve BirchWoodGod's final v1.1.3 source and provenance on
-  `sync/halo-ce-vita-v1.1.3`.
+- Preserve the latest BirchWood-authored update saved so far: v1.1.3, on
+  `sync/halo-ce-vita-v1.1.3`. This is the last BirchWood release/source
+  snapshot currently preserved in this fork; it is not a claim that no later
+  work exists elsewhere. See the [v1.1.3 archive record](experimental/UPSTREAM-V1.1.3-RELEASE-ARCHIVE.md).
 - Treat that branch as a read-only reference unless a specific preservation
   correction is needed.
 - Develop Vita-specific changes on `main`.
@@ -85,7 +87,9 @@ silently stop testing the existing folder-selection checks.
 Keep the working model simple:
 
 - `main`: active Vita-only development.
-- `sync/halo-ce-vita-v1.1.3`: preserved v1.1.3 source and release reference.
+- `sync/halo-ce-vita-v1.1.3`: preserved latest BirchWood-authored update
+  saved so far (v1.1.3), with its source provenance and original release
+  reference.
 
 Other inherited upstream branch references are not active development
 branches for this fork. Do not delete them in bulk until their provenance and
