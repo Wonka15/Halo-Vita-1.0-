@@ -868,20 +868,17 @@ int main(int argc, char **argv)
 	static char *arguments[] = { "halo", NULL };
 	SceAppUtilInitParam init;
 	SceAppUtilBootParam boot;
+	char folder_why[256];
 
 	(void)argc;
 	(void)argv;
 	{
-		char folder_why[256], message[320];
-
 		/* Select content storage before maps and game data are initialized.
 		Saves, settings, env.txt and logs remain on ux0:. */
 		vita_folder_start(folder_why, sizeof(folder_why));
 		snprintf(default_data_root, sizeof(default_data_root), "%s/data", vita_folder());
 		snprintf(default_maps_root, sizeof(default_maps_root), "%s/maps", vita_folder());
 		sceIoMkdir(VITA_DATA_DIRECTORY, 0777);
-		snprintf(message, sizeof(message), "vita: game content folder %s (%s)", vita_folder(), folder_why);
-		vita_host_log(message);
 	}
 	sceIoMkdir(VITA_DATA_DIRECTORY, 0777);
 	sceIoMkdir(VITA_DATA_DIRECTORY "/saves", 0777);
@@ -893,11 +890,12 @@ int main(int argc, char **argv)
 	sceIoRemove(VITA_DATA_DIRECTORY "/halo-prev.log");
 	sceIoRename(VITA_DATA_DIRECTORY "/halo.log", VITA_DATA_DIRECTORY "/halo-prev.log");
 	{
-		/* (the realtime stamp tells one launch's log from the next; the
-		version, which build a report came from) */
-		char message[96];
+		/* The previous log has been rotated: now it is safe to open halo.log. */
+		char message[320];
 
 		snprintf(message, sizeof(message), "vita: Halo CE " HALO_VITA_VERSION " starting, realtime %ld", (long)time(NULL));
+		vita_host_log(message);
+		snprintf(message, sizeof(message), "vita: game content folder %s (%s)", vita_folder(), folder_why);
 		vita_host_log(message);
 	}
 
