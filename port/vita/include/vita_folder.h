@@ -70,8 +70,6 @@ int vita_folder_choice_read(void);
 int vita_folder_choice_write(int choice);
 /* whether the selected folder contains a recognized game ui.map */
 int vita_folder_has_game_files(void);
-/* whether the selected folder contains a recognized game ui.map */
-int vita_folder_has_game_files(void);
 /* the choice read, the cards looked at with stat, the folder set; why says
 how (for halo.log) */
 void vita_folder_start(char *why, size_t why_size);

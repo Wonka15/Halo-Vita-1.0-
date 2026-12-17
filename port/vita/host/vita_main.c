@@ -294,13 +294,13 @@ static void movie_placeholders_remove_stale(void)
 {
 	char bink[VITA_FOLDER_SIZE + 16];
 	SceUID directory;
-
-	snprintf(bink, sizeof(bink), "%s/bink", VITA_DEFAULT_DATA_ROOT);
-	directory = sceIoDopen(bink);
 	SceIoDirent entry;
 	/* (the names first, then the removals: not while the folder is read) */
 	char stale[16][64];
 	int stale_count = 0, index;
+
+	snprintf(bink, sizeof(bink), "%s/bink", VITA_DEFAULT_DATA_ROOT);
+	directory = sceIoDopen(bink);
 
 	if (directory < 0)
 		return;
