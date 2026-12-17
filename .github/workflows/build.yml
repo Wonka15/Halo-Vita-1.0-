@@ -78,6 +78,9 @@ jobs:
       - name: Translations
         run: sh port/vita/tests/run_lang_test.sh
 
+      - name: Vita content-folder selection
+        run: sh port/vita/tests/run_vita_folder_test.sh
+
       # the release's file, halo-ce-vita-<version>-pc-linux.tar.gz, from the
       # release build (tools/package_pc.py; the 32-bit SDL3 is Arch's)
       - name: Package

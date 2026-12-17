@@ -36,16 +36,17 @@ ux0:data/haloce-vita/log.txt (stderr).
 #include <strings.h>
 
 #include "lang.h"
+#include "vita_folder.h"
 #include "vita_host.h"
 #include "vita_update.h"
 #include "vita_version.h"
 
 #define VITA_DATA_DIRECTORY "ux0:data/haloce-vita"
-/* the game's own files (settings, log, init.txt); the maps go in
-ux0:data/haloce-vita/maps, or are shared with the ones Xita's installer
-put on the card */
-#define VITA_DEFAULT_DATA_ROOT VITA_DATA_DIRECTORY "/data"
-#define VITA_DEFAULT_MAPS_ROOT VITA_DATA_DIRECTORY "/maps"
+/* User data stays on ux0: for compatibility. Game content follows the
+selected card; only these two roots move. */
+static char default_data_root[VITA_FOLDER_SIZE + 8], default_maps_root[VITA_FOLDER_SIZE + 8];
+#define VITA_DEFAULT_DATA_ROOT default_data_root
+#define VITA_DEFAULT_MAPS_ROOT default_maps_root
 #define VITA_XITA_MAPS_ROOT "ux0:data/xita/haloce/maps"
 #define ARENA_SIZE 0x07000000UL /* PLATFORM_CONTIGUOUS_SIZE */
 
@@ -291,7 +292,11 @@ rather than trying to open it */
 
 static void movie_placeholders_remove_stale(void)
 {
-	SceUID directory = sceIoDopen(VITA_DEFAULT_DATA_ROOT "/bink");
+	char bink[VITA_FOLDER_SIZE + 16];
+	SceUID directory;
+
+	snprintf(bink, sizeof(bink), "%s/bink", VITA_DEFAULT_DATA_ROOT);
+	directory = sceIoDopen(bink);
 	SceIoDirent entry;
 	/* (the names first, then the removals: not while the folder is read) */
 	char stale[16][64];
@@ -321,7 +326,7 @@ static void movie_placeholders_remove_stale(void)
 	{
 		char path[160], message[192];
 
-		snprintf(path, sizeof(path), VITA_DEFAULT_DATA_ROOT "/bink/%.63s", stale[index]);
+		snprintf(path, sizeof(path), "%s/bink/%.63s", VITA_DEFAULT_DATA_ROOT, stale[index]);
 		sceIoRemove(path);
 		snprintf(message, sizeof(message), "movie: %.63s has no MP4 in movies/ now; its stand-in removed (the movie is skipped)",
 			stale[index]);
@@ -333,12 +338,14 @@ static void movie_placeholders(void)
 {
 	SceUID directory;
 	SceIoDirent entry;
+	char bink[VITA_FOLDER_SIZE + 16];
 
 	movie_placeholders_remove_stale();
 	directory = sceIoDopen(VITA_DATA_DIRECTORY "/movies");
 	if (directory < 0)
 		return;
-	sceIoMkdir(VITA_DEFAULT_DATA_ROOT "/bink", 0777);
+	snprintf(bink, sizeof(bink), "%s/bink", VITA_DEFAULT_DATA_ROOT);
+	sceIoMkdir(bink, 0777);
 	memset(&entry, 0, sizeof(entry));
 	while (sceIoDread(directory, &entry) > 0)
 	{
@@ -348,7 +355,7 @@ static void movie_placeholders(void)
 
 		if (length > 4 && strcasecmp(entry.d_name + length - 4, ".mp4") == 0 && length < 200)
 		{
-			snprintf(path, sizeof(path), VITA_DEFAULT_DATA_ROOT "/bink/%.*s.bik", (int)(length - 4), entry.d_name);
+			snprintf(path, sizeof(path), "%s/%.*s.bik", bink, (int)(length - 4), entry.d_name);
 			if (sceIoGetstat(path, &stat) < 0)
 			{
 				SceUID file = sceIoOpen(path, SCE_O_WRONLY | SCE_O_CREAT, 0666);
@@ -402,17 +409,21 @@ static void message_text(uint32_t *pixels, int x, int y, int scale, uint32_t col
 
 static void show_missing_data(void)
 {
-	/* (35 characters a line fit at this size; each in the Vita's language,
-	lang.c, a translation's lines as long) */
-	static const char *const lines[] = {
+	/* Show the selected content paths so the missing file can be copied to
+	the right card. Saves/settings remain in ux0: and are not involved. */
+	char maps[VITA_FOLDER_SIZE + 32], mcc[VITA_FOLDER_SIZE + 48], mcc_data[VITA_FOLDER_SIZE + 56];
+	char message[320];
+	const char *const lines[] = {
 		N_("The game files are missing."),
 		"",
-		N_("Copy the maps folder of your"),
-		N_("Xbox Halo: Combat Evolved to"),
+		N_("Missing required map:"),
+		"  ui.map",
 		"",
-		"  ux0:data/haloce-vita/maps/",
-		"",
-		N_("(ui.map, bloodgulch.map ...)"),
+		N_("Xbox maps should be in:"),
+		maps,
+		N_("MCC maps may be in:"),
+		mcc,
+		mcc_data,
 		"",
 		N_("Press START to exit."),
 	};
@@ -422,7 +433,12 @@ static void show_missing_data(void)
 	uint32_t *pixels;
 	unsigned int index;
 
-	vita_host_log("vita: no ui.map in " VITA_DEFAULT_MAPS_ROOT " or " VITA_XITA_MAPS_ROOT);
+	snprintf(maps, sizeof(maps), "  %s/maps/ui.map", vita_folder());
+	snprintf(mcc, sizeof(mcc), "  %s/mcc/halo1/maps/ui.map", vita_folder());
+	snprintf(mcc_data, sizeof(mcc_data), "  %s/data/mcc/halo1/maps/ui.map", vita_folder());
+	snprintf(message, sizeof(message), "vita: no ui.map in %s, %s, %s or " VITA_XITA_MAPS_ROOT
+		" (game folder %s; no install found falls back to ux0:)", VITA_DEFAULT_MAPS_ROOT, mcc, mcc_data, vita_folder());
+	vita_host_log(message);
 	if (block < 0 || sceKernelGetMemBlockBase(block, (void **)&pixels) < 0)
 		sceKernelExitProcess(0);
 	for (index = 0; index < MESSAGE_WIDTH * MESSAGE_HEIGHT; index++)
@@ -855,6 +871,18 @@ int main(int argc, char **argv)
 
 	(void)argc;
 	(void)argv;
+	{
+		char folder_why[256], message[320];
+
+		/* Select content storage before maps and game data are initialized.
+		Saves, settings, env.txt and logs remain on ux0:. */
+		vita_folder_start(folder_why, sizeof(folder_why));
+		snprintf(default_data_root, sizeof(default_data_root), "%s/data", vita_folder());
+		snprintf(default_maps_root, sizeof(default_maps_root), "%s/maps", vita_folder());
+		sceIoMkdir(VITA_DATA_DIRECTORY, 0777);
+		snprintf(message, sizeof(message), "vita: game content folder %s (%s)", vita_folder(), folder_why);
+		vita_host_log(message);
+	}
 	sceIoMkdir(VITA_DATA_DIRECTORY, 0777);
 	sceIoMkdir(VITA_DATA_DIRECTORY "/saves", 0777);
 	/* An invite from a previous process cannot join this run's host. */
@@ -889,15 +917,39 @@ int main(int argc, char **argv)
 	and the main menu point to it until it is installed (vita_update.c) */
 	vita_update_scan_at_start();
 	{
-		/* (the maps where this game keeps them, else Xita's copy) */
+		/* Xbox maps, the selected card's MCC layouts, then Xita's legacy
+		ux0: maps. */
+		char path[VITA_FOLDER_SIZE + 64], maps_root[VITA_FOLDER_SIZE + 48];
 		SceIoStat stat;
+		int own, mcc, mcc_data, xita;
 
-		int own = sceIoGetstat(VITA_DEFAULT_MAPS_ROOT "/ui.map", &stat) >= 0;
-		int xita = !own && sceIoGetstat(VITA_XITA_MAPS_ROOT "/ui.map", &stat) >= 0;
+		snprintf(path, sizeof(path), "%s/ui.map", VITA_DEFAULT_MAPS_ROOT);
+		own = sceIoGetstat(path, &stat) >= 0;
+		snprintf(path, sizeof(path), "%s/mcc/halo1/maps/ui.map", vita_folder());
+		mcc = sceIoGetstat(path, &stat) >= 0;
+		snprintf(path, sizeof(path), "%s/data/mcc/halo1/maps/ui.map", vita_folder());
+		mcc_data = sceIoGetstat(path, &stat) >= 0;
+		xita = !own && !mcc && !mcc_data && sceIoGetstat(VITA_XITA_MAPS_ROOT "/ui.map", &stat) >= 0;
 
-		setenv("HALO_MAPS_ROOT", xita ? VITA_XITA_MAPS_ROOT : VITA_DEFAULT_MAPS_ROOT, 0);
-		if (!own && !xita)
+		if (own)
+			setenv("HALO_MAPS_ROOT", VITA_DEFAULT_MAPS_ROOT, 0);
+		else if (mcc)
+		{
+			snprintf(maps_root, sizeof(maps_root), "%s/mcc/halo1/maps", vita_folder());
+			setenv("HALO_MAPS_ROOT", maps_root, 0);
+		}
+		else if (mcc_data)
+		{
+			snprintf(maps_root, sizeof(maps_root), "%s/data/mcc/halo1/maps", vita_folder());
+			setenv("HALO_MAPS_ROOT", maps_root, 0);
+		}
+		else if (xita)
+			setenv("HALO_MAPS_ROOT", VITA_XITA_MAPS_ROOT, 0);
+		else
+		{
+			setenv("HALO_MAPS_ROOT", VITA_DEFAULT_MAPS_ROOT, 0);
 			show_missing_data();
+		}
 	}
 	setenv("HALO_SAVE_ROOT", VITA_DATA_DIRECTORY "/saves", 0);
 	setenv("HALO_NET_ONLINE", "false", 0);
