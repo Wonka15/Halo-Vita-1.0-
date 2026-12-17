@@ -2,9 +2,25 @@
 
 A short map of the documentation in this repository. The root
 [README](../README.md) is the project landing page; this page is the directory
-for deeper material.
+for deeper material. This fork's active development scope is PS Vita / PS TV
+only.
 
-## Color-coded technical guides
+## Project direction
+
+- [Vita-only roadmap](VITA_ROADMAP.md) — active priorities, current committed
+  work, validation status, release gates, and branch policy.
+- [Vita platform notes](../port/vita/README.md) — Vita architecture, build
+  details, runtime behavior, and testing.
+- [Inherited upstream roadmap](../ROADMAP.md) — historical upstream milestones;
+  use the Vita-only roadmap for this fork's current plans.
+- [Legal notice](../LEGAL.md) — project purpose, game-data boundaries, and
+  intellectual-property notice.
+- [License](../LICENSE) — GNU GPL v3 currently used by this repository.
+- [Inherited README snapshot](UPSTREAM_README.md) — long-form upstream guide
+  preserved for reference. Check release links and version-specific
+  instructions against the relevant release before relying on them.
+
+## Technical guides
 
 The [Engine guide](ENGINE_GUIDE.md) is the beginner-friendly source map.
 It uses a consistent color key:
@@ -16,29 +32,18 @@ It uses a consistent color key:
 | 🟢 Green | Memory, textures, and assets | `vita_textures.c`, `vgxm_memory.h`, `vita_memory_watch.c` |
 | 🟠 Orange | CPU and performance | `vita_cpu.c`, `vita_clocks.c`, `dynamic_resolution.c` |
 | 🔷 Teal | Input, audio, and networking | `vita_controls.c`, `vita_input.c`, `vita_net.c` |
-| ⚪ Gray | Build, testing, and reference | platform README, roadmap, legal and license files |
+| ⚪ Gray | Build, testing, and reference | Vita platform README, roadmap, legal and license files |
 
-## Getting oriented
-
-- [Repository overview](../README.md) — what this fork is and where to begin.
 - [Engine guide](ENGINE_GUIDE.md) — how the major Vita systems fit together.
-- [Vita platform notes](../port/vita/README.md) — Vita-specific architecture,
-  build details, runtime behavior, and testing.
-- [Roadmap](../ROADMAP.md) — inherited milestones and recorded future ideas.
-- [Legal notice](../LEGAL.md) — project purpose, game-data boundaries, and
-  intellectual-property notice.
-- [License](../LICENSE) — GNU GPL v3 currently used by this repository.
-- [Inherited README snapshot](UPSTREAM_README.md) — the long-form guide
-  preserved from before the Wonka15 landing-page cleanup. Check its release
-  links and version-specific instructions against the relevant upstream
-  release before relying on them.
+- [Vita platform notes](../port/vita/README.md) — build, runtime, controls,
+  graphics, and test details.
 
 ## Research and engineering notes
 
 The `docs/` and `research/` directories contain detailed investigations,
-test notes, comparison material, and working records. They are intentionally
-kept separate from the main landing page so readers can start with the
-high-level documentation and open specialist notes only when needed.
+test notes, comparison material, and working records. They are kept separate
+from the main landing page so readers can start with the high-level
+documentation and open specialist notes only when needed.
 
 Useful entry points include:
 
@@ -48,15 +53,15 @@ Useful entry points include:
 - [Common constants](common_constants.md)
 - [Assertions](assertions.md)
 
-Research folders may contain intermediate or historical work. Treat
-conclusions as provisional unless the document records a reproducible
-verification and its current status.
+Some notes describe inherited or experimental work outside this fork's
+active Vita-only scope. Treat conclusions as provisional unless the document
+records a reproducible verification and its current status.
 
 ## Suggested reading order
 
 1. Read the root README.
-2. Read the [color-coded engine guide](ENGINE_GUIDE.md).
-3. Read the Vita platform README.
-4. Open source files from one color category at a time.
-5. Use research notes for deeper investigations.
-6. Check the roadmap before treating an idea as implemented.
+2. Read the [Vita-only roadmap](VITA_ROADMAP.md).
+3. Read the [color-coded engine guide](ENGINE_GUIDE.md).
+4. Read the Vita platform README.
+5. Open source files from one technical category at a time.
+6. Use research notes for deeper investigations.
