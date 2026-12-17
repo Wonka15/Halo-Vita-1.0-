@@ -52,6 +52,7 @@ Useful entry points include:
 - [Matching methodology](matching_methodology.md)
 - [Common constants](common_constants.md)
 - [Assertions](assertions.md)
+- [Campaign invincibility investigation](research/CAMPAIGN-INVINCIBILITY-INVESTIGATION.md) — numbered 1.1–1.4 checkpoints for comparing v1.1.3 with the Vita main branch.
 
 Some notes describe inherited or experimental work outside this fork's
 active Vita-only scope. Treat conclusions as provisional unless the document
