@@ -1,11 +1,12 @@
 # Upstream Halo CE Vita v1.1.3 release archive
 
-This file records the original BirchWood v1.1.3 release as a comparison baseline for this experimental branch.
+This file records the latest BirchWood-authored release/source update saved in this fork so far: v1.1.3. The `sync/halo-ce-vita-v1.1.3` branch preserves this snapshot as a historical comparison baseline. This wording describes the latest BirchWood update we have identified and saved; it does not assert that no later work exists in other locations.
 
 - Upstream release: https://github.com/ChupathingyCE/halo-ce-vita/releases/tag/v1.1.3
 - Release author: BirchWoodGod (BirchWood)
 - Release tag: `v1.1.3`
 - Release source commit: `e08267300fdbc629e6c4156d027b544b57f4aa9b`
+- Preserved in this fork on branch: `sync/halo-ce-vita-v1.1.3`
 
 ## Original PS Vita package
 
