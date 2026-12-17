@@ -66,9 +66,11 @@ index](docs/INDEX.md).
 ## Source preservation and branches
 
 - `main` is the active Vita-only development line.
-- `sync/halo-ce-vita-v1.1.3` preserves the BirchWoodGod v1.1.3 source baseline
-  and its release reference. It is for comparison and preservation, not the
-  normal development target.
+- `sync/halo-ce-vita-v1.1.3` preserves the latest BirchWood-authored update
+  we have saved so far: v1.1.3. This is the last BirchWood release/source
+  snapshot currently preserved in this fork, not a claim that no later work
+  may exist elsewhere. The branch is for preservation and comparison, not
+  the normal development target. See the [v1.1.3 archive record](https://github.com/Wonka15/Halo-Vita-1.0-/blob/sync/halo-ce-vita-v1.1.3/docs/experimental/UPSTREAM-V1.1.3-RELEASE-ARCHIVE.md).
 
 The original v1.1.3 VPK is still hosted by the upstream release; the
 preservation branch currently records its provenance and checksum, not the
