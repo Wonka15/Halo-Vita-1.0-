@@ -30,6 +30,15 @@ Desktop-side folder-selection tests and a workflow step were added. Their
 results still need to be verified; do not describe the tests or build as
 passing until a run confirms that.
 
+## CI and build-system cleanup
+
+The inherited `.github/workflows/build.yml` still contains Linux, Windows,
+and Android jobs and is triggered manually or by version tags. It is not a
+Vita VPK build pipeline. Do not treat a green run of that workflow as proof
+that the Vita target builds. Replace or narrow it only after the VitaSDK
+setup and required host dependencies have been verified, so CI does not
+silently stop testing the existing folder-selection checks.
+
 ## Next milestones
 
 ### 1. Reproducible Vita build
