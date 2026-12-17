@@ -915,9 +915,10 @@ int main(int argc, char **argv)
 	and the main menu point to it until it is installed (vita_update.c) */
 	vita_update_scan_at_start();
 	{
-		/* Xbox maps, the selected card's MCC layouts, then Xita's legacy
-		ux0: maps. */
-		char path[VITA_FOLDER_SIZE + 64], maps_root[VITA_FOLDER_SIZE + 48];
+		/* Xbox maps, then Xita's legacy ux0: maps. MCC's ui.map is not an
+		Xbox maps root: leave the Xbox maps folder empty and let the game's
+		MCC content search find the files beside or inside HALO_DATA_ROOT. */
+		char path[VITA_FOLDER_SIZE + 64], message[256];
 		SceIoStat stat;
 		int own, mcc, mcc_data, xita;
 
@@ -931,22 +932,20 @@ int main(int argc, char **argv)
 
 		if (own)
 			setenv("HALO_MAPS_ROOT", VITA_DEFAULT_MAPS_ROOT, 0);
-		else if (mcc)
-		{
-			snprintf(maps_root, sizeof(maps_root), "%s/mcc/halo1/maps", vita_folder());
-			setenv("HALO_MAPS_ROOT", maps_root, 0);
-		}
-		else if (mcc_data)
-		{
-			snprintf(maps_root, sizeof(maps_root), "%s/data/mcc/halo1/maps", vita_folder());
-			setenv("HALO_MAPS_ROOT", maps_root, 0);
-		}
 		else if (xita)
 			setenv("HALO_MAPS_ROOT", VITA_XITA_MAPS_ROOT, 0);
 		else
 		{
 			setenv("HALO_MAPS_ROOT", VITA_DEFAULT_MAPS_ROOT, 0);
-			show_missing_data();
+			if (mcc || mcc_data)
+			{
+				sceIoMkdir(VITA_DEFAULT_MAPS_ROOT, 0777);
+				snprintf(message, sizeof(message), "vita: no Xbox ui.map; MCC content found on %s; using its own maps",
+					vita_folder());
+				vita_host_log(message);
+			}
+			else
+				show_missing_data();
 		}
 	}
 	setenv("HALO_SAVE_ROOT", VITA_DATA_DIRECTORY "/saves", 0);
