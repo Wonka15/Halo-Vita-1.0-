@@ -686,7 +686,7 @@ static struct setting settings[] = {
 	are Automatic, English and a language a file found: language_choices.
 	The game's own language too (xbox_xapi.c XGetLanguage, at start): the
 	Xbox's maps_es folder of a PAL disc's maps, read when there is one) */
-	{ "Game folder", "HALO_VITA_FOLDER", 1, 4, { "auto", "ux0", "uma0", "imc0" },
+	{ "Game folder", "HALO_VITA_FOLDER_CHOICE", 1, 4, { "auto", "ux0", "uma0", "imc0" },
 		{ "Auto", "ux0:", "uma0:", "imc0:" },
 		"A sole install wins; with multiple installs, prefer this card. Restart", 0, TAB_GAME },
 	{ "Language", "HALO_LANGUAGE", 0, 2, { "auto", "en" }, { "Automatic", "English" },
@@ -1933,7 +1933,7 @@ static void apply_value(const struct setting *setting)
 {
 	const char *value = setting->values[setting->choice];
 
-	if (!strcmp(setting->variable, "HALO_VITA_FOLDER"))
+	if (!strcmp(setting->variable, "HALO_VITA_FOLDER_CHOICE"))
 	{
 		int choice = vita_folder_choice_parse(value);
 
@@ -1941,6 +1941,8 @@ static void apply_value(const struct setting *setting)
 		to a small ux0:-resident file. The main settings file stays on ux0:. */
 		if (choice >= 0 && !vita_folder_choice_write(choice))
 			vita_host_log("settings: could not save Game folder preference");
+		/* HALO_VITA_FOLDER is the resolved path exported at startup. */
+		return;
 	}
 
 	/* (the profile's, which the game keeps: player_models.c,
@@ -2595,7 +2597,7 @@ void vita_settings_load(void)
 	vita_settings_save_wait();
 	/* The preference file is read before paths initialize in vita_main.c.
 	Seed the row from it before settings.txt can override it. */
-	setting_named("HALO_VITA_FOLDER")->choice = vita_folder_choice_read();
+	setting_named("HALO_VITA_FOLDER_CHOICE")->choice = vita_folder_choice_read();
 	pthread_mutex_lock(&save_lock);
 	if (save_text_asked)
 		save_text_asked[0] = 0;
