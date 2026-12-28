@@ -31,7 +31,7 @@ def main():
     arguments = parser.parse_args()
     folder = Path(arguments.dir)
     version = arguments.version[1:] if arguments.version.startswith("v") else arguments.version
-    public = (arguments.public or common.source_public_key() or "").lower()
+    public = (arguments.public or common.source_public_key("UPDATE") or "").lower()
     if len(public) != 64 or public == common.PLACEHOLDER:
         common.fail("no public key (vita_update_key.h holds the placeholder): give --public")
     text = (folder / (common.PC_MANIFEST if arguments.pc else common.MANIFEST)).read_bytes()

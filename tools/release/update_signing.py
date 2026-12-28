@@ -81,13 +81,15 @@ def read_private_key(path):
     return bytes.fromhex(lines[0])
 
 
-def source_public_key():
-    """the public key vita_update_key.h holds (hex), or None"""
+def source_public_key(name="RELEASE"):
+    """the public key vita_update_key.h holds (hex), or None: RELEASE is
+    BirchWood's (the tester list, the crossplay table), UPDATE this fork's
+    own, for its updates (docs/FORK_IDENTITY.md)"""
     try:
         text = KEY_HEADER.read_text(encoding="utf-8")
     except OSError:
         return None
-    match = re.search(r'#define HALO_(?:RELEASE|UPDATE)_PUBLIC_KEY "([0-9a-fA-F]{64})"', text)
+    match = re.search(rf'#define HALO_{name}_PUBLIC_KEY "([0-9a-fA-F]{{64}})"', text)
     return match.group(1).lower() if match else None
 
 

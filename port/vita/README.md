@@ -20,7 +20,7 @@ Combat Evolved for the Xbox.
 ## Installing
 
 1. Install the release's VPK (`halo-ce-vita-<version>-vita.vpk`; `build/vita/halo.vpk` when you build it) with VitaShell. The bubble is called **Halo CE**
-   (title ID `HCEV00001`).
+   (title ID `HCEW00001`).
 2. Copy the Xbox game's maps to `ux0:data/haloce-vita/maps/` (the whole
    `maps` folder), and the disc's `default.xbe` to `ux0:data/haloce-vita/`:
    the loading screen takes its picture and its rising hum from the
@@ -330,11 +330,11 @@ Graphics, **Performance**:
 **Check for updates** (General's first row, the build's version on the line
 under it, then a gap and the controls' rows): the game asks the network for
 nothing until this is pressed. A press asks GitHub's public API
-(api.github.com, the releases of BirchWoodGod/halo-ce-vita) on a thread of
+(api.github.com, the releases of Wonka15/Halo-Vita-1.0-) on a thread of
 its own and shows the answer beside the version, "Version 1.1.0-beta.3 -
 Checking...", then "- Up to date", or on lines of their own when too long
 for one: in amber "Update available: 1.1.0-beta.4" with
-github.com/BirchWoodGod/halo-ce-vita/releases under it (always that
+github.com/Wonka15/Halo-Vita-1.0-/releases under it (always that
 address, never one from the answer), "Couldn't check: no connection" (ad
 hoc play, no network, or GitHub unreachable) or "Couldn't check right now". A found update also shows in the main menu's
 corner until the game restarts, and halo.log has a line. With an update
@@ -841,7 +841,7 @@ The results are `build/vita/eboot.bin` and `build/vita/halo.vpk`. Run
 ### Testing without a Vita
 
 - [Vita3K](https://vita3k.org) runs the build. Install the VPK, or copy
-  `eboot.bin` into `ux0/app/HCEV00001/`. Vita3K hides some hardware
+  `eboot.bin` into `ux0/app/HCEW00001/`. Vita3K hides some hardware
   problems (it reads render targets and mip chains its own way), so check
   graphics changes on a Vita too.
 - `configure.py --linux-d3d gxm-null` builds the Linux game with the Vita's

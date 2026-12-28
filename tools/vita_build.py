@@ -33,8 +33,6 @@ BUILD = Path("build/vita")
 # what tools/vita_shader_generator_id.py hashes
 SHADER_GENERATOR_SOURCES = [Path(name) for name in SHADER_GENERATOR_NAMES]
 
-TITLE_ID = "HCEV00001"
-TITLE = "Halo CE"
 # the release's version (port/vita/include/vita_version.h, its one place):
 # APP_VER, "XX.YY", what the LiveArea and the system show
 VERSION_HEADER = Path("port/vita/include/vita_version.h")
@@ -46,6 +44,12 @@ def _version_define(name: str) -> str:
         raise RuntimeError(f"{VERSION_HEADER}: no {name}")
     return match.group(1)
 
+
+# this fork's own app and name (docs/FORK_IDENTITY.md)
+TITLE_ID = _version_define("HALO_VITA_TITLE_ID")
+TITLE = _version_define("HALO_VITA_EDITION")
+if not re.fullmatch(r"[A-Z0-9]{9}", TITLE_ID):
+    raise RuntimeError(f"{VERSION_HEADER}: HALO_VITA_TITLE_ID {TITLE_ID!r} is not 9 capitals or digits")
 
 APP_VERSION = _version_define("HALO_VITA_APP_VER")
 if not re.fullmatch(r"\d\d\.\d\d", APP_VERSION):

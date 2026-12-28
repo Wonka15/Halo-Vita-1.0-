@@ -310,10 +310,10 @@ static void urls(void)
 	char url[600];
 
 	check(update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.0-beta.4", "halo.vpk") &&
-		!strcmp(url, "https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v1.1.0-beta.4/halo.vpk"),
+		!strcmp(url, "https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v1.1.0-beta.4/halo.vpk"),
 		"the VPK's URL");
 	check(update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.0", "halo-update.txt.sig") &&
-		!strcmp(url, "https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v1.1.0/halo-update.txt.sig"),
+		!strcmp(url, "https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v1.1.0/halo-update.txt.sig"),
 		"the signature's URL");
 	check(update_asset_url(url, sizeof(url), "http://127.0.0.1:8080/dl", "1.1.0", "halo-update.txt") &&
 		!strcmp(url, "http://127.0.0.1:8080/dl/v1.1.0/halo-update.txt"), "the tests' server");
@@ -322,7 +322,7 @@ static void urls(void)
 	check(!update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.0/../../x", "halo.vpk"), "a path: no URL");
 	check(!update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.0", "eboot.bin"), "another asset: no URL");
 	check(update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.1-beta.1", "halo-ce-vita-1.1.1-beta.1-vita.vpk") &&
-		!strcmp(url, "https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v1.1.1-beta.1/"
+		!strcmp(url, "https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v1.1.1-beta.1/"
 		"halo-ce-vita-1.1.1-beta.1-vita.vpk"), "the release's VPK name's URL");
 	check(!update_asset_url(url, sizeof(url), UPDATE_DOWNLOAD_BASE, "1.1.1-beta.1", "halo-ce-vita-1.1.1-beta.2-vita.vpk"),
 		"another version's VPK name: no URL");
@@ -359,7 +359,7 @@ static void urls(void)
 
 static void redirects(void)
 {
-	static const char *const from = "https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v1.1.0/halo.vpk";
+	static const char *const from = "https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v1.1.0/halo.vpk";
 	static const char *const allowed[] =
 	{
 		"https://release-assets.githubusercontent.com/github-production-release-asset/1/2?sp=r&sig=a%2Bb&jwt=x.y.z",
@@ -380,7 +380,7 @@ static void redirects(void)
 		"https://release-assets.githubusercontent.com/x\r\nHost: evil",
 		"https://githubusercontent.com/x",
 		"https://raw.githubusercontent.com/x",
-		"https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v1.1.0/halo.vpk",
+		"https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v1.1.0/halo.vpk",
 		"https://api.github.com/x",
 		"http://127.0.0.1/x",
 		"file:///ux0:/app",

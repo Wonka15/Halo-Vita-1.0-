@@ -6278,7 +6278,7 @@ static void online_main_update(struct widget_instance *widget)
 {
 	struct widget_instance *found;
 
-	text_show(widget, "HALO CE VITA " HALO_VITA_VERSION_SHOWN);
+	text_show(widget, "HALO CE WONKA " HALO_VITA_VERSION_SHOWN);
 	if (!online_menus.title_done)
 	{
 		online_menus.title_done = TRUE;

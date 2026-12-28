@@ -17,7 +17,7 @@ the kept file again: vita_update_scan_at_start).
 Builds holding the placeholder key (vita_update_key.h) refuse at once and
 point to the releases page. Only a test build (HALO_UPDATE_TEST_SOURCES,
 tools/release/README.md) takes HALO_UPDATE_DOWNLOAD_BASE from env.txt; a
-release build downloads from BirchWoodGod/halo-ce-vita alone.
+release build downloads from Wonka15/Halo-Vita-1.0- alone.
 */
 
 #include <psp2/appmgr.h>

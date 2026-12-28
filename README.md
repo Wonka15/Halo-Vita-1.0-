@@ -2,6 +2,9 @@
 
 **A PS Vita-only continuation maintained by [Wonka15](https://github.com/Wonka15).**
 
+It installs as **Halo CE Wonka**, with its own version numbers from 2.0 and its own updates. It does not follow
+BirchWood's releases. [How the two differ](docs/FORK_IDENTITY.md).
+
 This fork preserves the work and attribution of the original Halo CE Vita
 project, with BirchWoodGod's final v1.1.3 source retained as a reference
 baseline. Development in this fork is focused exclusively on the PlayStation

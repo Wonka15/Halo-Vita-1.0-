@@ -6,7 +6,7 @@ What decides whether a downloaded update is kept for the player to install
 in it, so the tests and the fuzzer build it alone.
 
 A release that the game may download carries three assets beside each other
-(https://github.com/BirchWoodGod/halo-ce-vita/releases/download/v<version>/):
+(https://github.com/Wonka15/Halo-Vita-1.0-/releases/download/v<version>/):
 
   halo.vpk             the game, as VitaShell installs it
   halo-update.txt      the manifest: which version, which file, its size and
@@ -47,7 +47,7 @@ ask for alone (tools/release/README.md) */
 #define UPDATE_ASSET_VPK_SUFFIX "-vita.vpk"
 #define UPDATE_ASSET_MANIFEST "halo-update.txt"
 #define UPDATE_ASSET_SIGNATURE "halo-update.txt.sig"
-#define UPDATE_DOWNLOAD_BASE "https://github.com/BirchWoodGod/halo-ce-vita/releases/download"
+#define UPDATE_DOWNLOAD_BASE "https://github.com/Wonka15/Halo-Vita-1.0-/releases/download"
 /* the manifest's first line */
 #define UPDATE_MANIFEST_MAGIC "halo-ce-vita-update 1"
 /* the manifest and the signature file, at most */

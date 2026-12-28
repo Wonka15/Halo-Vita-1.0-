@@ -893,7 +893,7 @@ int main(int argc, char **argv)
 		/* The previous log has been rotated: now it is safe to open halo.log. */
 		char message[320];
 
-		snprintf(message, sizeof(message), "vita: Halo CE " HALO_VITA_VERSION " starting, realtime %ld", (long)time(NULL));
+		snprintf(message, sizeof(message), "vita: " HALO_VITA_EDITION " " HALO_VITA_VERSION " starting, realtime %ld", (long)time(NULL));
 		vita_host_log(message);
 		snprintf(message, sizeof(message), "vita: game content folder %s (%s)", vita_folder(), folder_why);
 		vita_host_log(message);

@@ -33,7 +33,7 @@ starts on Stable.
 #include <stddef.h>
 
 /* the project whose releases are looked at, and where the player gets them */
-#define UPDATE_REPOSITORY "BirchWoodGod/halo-ce-vita"
+#define UPDATE_REPOSITORY "Wonka15/Halo-Vita-1.0-"
 #define UPDATE_RELEASES_PAGE "github.com/" UPDATE_REPOSITORY "/releases"
 /* the newest few releases (pre-releases among them), and the newest release
 that is not one */

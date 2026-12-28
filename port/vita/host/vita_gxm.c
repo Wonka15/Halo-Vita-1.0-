@@ -12,7 +12,7 @@ vita_gxm.h). Built with VitaSDK's GCC: the Sce structures depend on its ABI.
   (app0:shaders.pak); any other Cg is compiled on the device by SceShaccCg
   (libshacccg.suprx, which Vita3K and every Vita that runs Xita have), on a
   thread of its own, and the result is kept on the memory card
-  (ux0:data/haloce-vita/shaders) for the next start.
+  (ux0:data/haloce-vita/shaders-wonka) for the next start.
 - Scenes: one per run of draws into the same targets; depth-stencil surfaces
   are loaded and stored at every scene, so a target keeps its depth across
   switches, as the game expects.
@@ -70,7 +70,9 @@ first asks for it (vgxm_display_buffering) */
 #define PATCHER_BUFFER_SIZE (6 * 1024 * 1024)
 #define PATCHER_USSE_SIZE (4 * 1024 * 1024)
 #define SHADER_PARENT (vita_folder())
-#define SHADER_NAME "shaders"
+/* (not "shaders": BirchWood's build, installed beside this one, keeps its
+cache there, and each would throw the other's away) */
+#define SHADER_NAME "shaders-wonka"
 #define SHADER_DIRECTORY shader_directory()
 
 /* The cache follows the selected game-content card, not ux0:'s saves and

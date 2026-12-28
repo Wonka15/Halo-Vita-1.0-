@@ -7,6 +7,8 @@ only.
 
 ## Project direction
 
+- [How this fork stays separate](FORK_IDENTITY.md) — name, title ID, versions, updates,
+  what is still shared with BirchWood's build, and the rule against merging his releases.
 - [Vita-only roadmap](VITA_ROADMAP.md) — active priorities, current committed
   work, validation status, release gates, and branch policy.
 - [Vita platform notes](../port/vita/README.md) — Vita architecture, build

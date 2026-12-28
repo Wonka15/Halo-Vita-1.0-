@@ -95,7 +95,7 @@ def main():
             common.fail(f"{vpk} is {size} bytes: the game takes 1 byte to 64 MB")
     seed = common.read_private_key(arguments.key)
     public = common.ed25519.public_key(seed).hex()
-    source_key = common.source_public_key()
+    source_key = common.source_public_key("UPDATE")
     if source_key == common.PLACEHOLDER:
         print("warning: vita_update_key.h still holds the placeholder: builds from this source refuse updates",
               file=sys.stderr)

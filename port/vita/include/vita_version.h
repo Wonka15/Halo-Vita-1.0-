@@ -20,11 +20,21 @@ files for it.
 #ifndef VITA_VERSION_H
 #define VITA_VERSION_H
 
+/* This fork's own name, app and version, so it is never taken for
+BirchWood's Halo CE Vita, nor replaced by it (docs/FORK_IDENTITY.md).
+tools/vita_build.py reads the first two from here too.
+- the name: halo.log, the main menu and the LiveArea;
+- the title ID: the app the Vita installs it as, beside BirchWood's HCEV00001;
+- the version: its own line, from 2.0. 1.0 to 1.1.3 are BirchWood's releases,
+  and their tags are in this repository. */
+#define HALO_VITA_EDITION "Halo CE Wonka"
+#define HALO_VITA_TITLE_ID "HCEW00001"
+
 /* (a test may build as another version: run_vita_settings_test.sh) */
 #ifndef HALO_VITA_VERSION
-#define HALO_VITA_VERSION "1.1.2"
+#define HALO_VITA_VERSION "2.0.0-beta.1"
 #endif
-#define HALO_VITA_APP_VER "01.12"
+#define HALO_VITA_APP_VER "02.00"
 
 /* the version as a build shows it (halo.log, the main menu, the window):
 a PC build's (Linux, Windows) with " (PC)" after it, "1.1.1-beta.1 (PC)",
