@@ -51,6 +51,7 @@ symbols in this file:
 #include "cseries.h"
 #include "rasterizer/rasterizer_debug_options.h"
 #include "cheats.h"
+#include "script_cheat.h"
 #include "cseries/errors.h"
 #include "cache/cache_files.h"
 #include "camera/director.h"
@@ -95,6 +96,9 @@ char cheat_strings[MAXIMUM_CHEATS][MAXIMUM_CHEAT_LENGTH] = {0};
  * Its original name and purpose are unknown; the name is descriptive only. */
 static boolean cheats_unused_flag = FALSE;
 
+/* port: what this level's scripts did to cheat.deathless_player */
+static struct script_cheat deathless_player_by_scripts;
+
 /* ---------- code */
 
 void cheats_initialize(
@@ -111,9 +115,66 @@ void cheats_dispose(
 	return;
 }
 
+void platform_log(const char *format, ...);
+
+/* port: cheat.deathless_player put back, and halo.log told */
+static void cheats_deathless_player_restore(
+	boolean value,
+	char const *why)
+{
+	if (cheat.deathless_player != value)
+	{
+		cheat.deathless_player = value;
+#ifdef HALO_LINUX
+		platform_log("cheats: deathless player put back to %s (%s)", value ? "on" : "off", why);
+#endif
+	}
+
+	return;
+}
+
+void cheats_deathless_player_set(
+	boolean old_value,
+	boolean by_script)
+{
+	script_cheat_set(&deathless_player_by_scripts, old_value, by_script);
+#ifdef HALO_LINUX
+	if (cheat.deathless_player != old_value)
+	{
+		platform_log("cheats: deathless player %s by %s", cheat.deathless_player ? "on" : "off",
+			by_script ? "the level's script" : "the console");
+	}
+#endif
+
+	return;
+}
+
+void cheats_checkpoint_saved(
+	void)
+{
+	script_cheat_checkpoint(&deathless_player_by_scripts, cheat.deathless_player);
+
+	return;
+}
+
+void cheats_checkpoint_reverted(
+	void)
+{
+	cheats_deathless_player_restore(
+		script_cheat_revert(&deathless_player_by_scripts, cheat.deathless_player),
+		"back to the checkpoint");
+
+	return;
+}
+
 void cheats_dispose_from_old_map(
 	void)
 {
+	/* port: a script's cheat ends with its level */
+	cheats_deathless_player_restore(
+		script_cheat_leave_level(&deathless_player_by_scripts, cheat.deathless_player),
+		"the level was left");
+
 	return;
 }
 
@@ -182,6 +243,7 @@ void cheats_network_client_enforce(
 	changed = csmemcmp(&cheat, &none, sizeof(cheat)) != 0 || !rider_ejection || !player_autoaim_flag ||
 		!player_magnetism_flag;
 	csmemset(&cheat, 0, sizeof(cheat));
+	csmemset(&deathless_player_by_scripts, 0, sizeof(deathless_player_by_scripts));
 	rider_ejection = TRUE;
 	player_autoaim_flag = TRUE;
 	player_magnetism_flag = TRUE;

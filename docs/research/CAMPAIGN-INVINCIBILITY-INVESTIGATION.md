@@ -1,11 +1,40 @@
 # Campaign invincibility investigation
 
-**Status:** investigation open; no root cause or fix confirmed.
+**Status:** a cause was found in the code and fixed on `fix/campaign-invincibility`. Not yet built as a VPK or tested on a Vita.
 **Scope:** compare BirchWood's preserved v1.1.3 source with the Vita fork's `main` branch. The preserved upstream branch is a read-only reference.
 
 ## Reported symptom
 
 A player reported that campaign enemies and/or damage appeared unable to affect the player (reported as being invincible). Exiting and restarting the game reportedly restored normal behavior. This is a report to reproduce, not yet a verified engine defect. Confirm whether the player, enemies, or both were invulnerable before narrowing the diagnosis.
+
+## Finding: a cutscene cheat that outlived its level
+
+- `b30` (The Silent Cartographer) has scripts that set `cheat_deathless_player` around its cutscenes. This is recorded in
+  `source/hs/hs_globals_external.c`. It is the only campaign level noted as setting it, and the level right before
+  `b40` (Assault on the Control Room). The Library (`c20`) comes two levels after that.
+- The switch is a plain global, `cheat.deathless_player`. Before the fix nothing in a local game cleared it: not a new
+  level, a restart, or the main menu. Only closing the app did, which matches the report.
+- It was not part of a checkpoint either. Skipping a cutscene is a revert to a checkpoint, so a skip could jump past the
+  script line that turns it off.
+- While it is on, shields and health still drop, but the player cannot die. That is the symptom to look for.
+- BirchWood's v1.1.3 has the same behavior, so it is inherited and not caused by this fork.
+
+**Not confirmed:** the exact script order in `b30`, because the maps are not in this repository, and that this is what the
+player who reported it ran into.
+
+**The fix** (`source/game/script_cheat.h`, `cheats.c`): what a level's script sets ends with that level, and follows
+checkpoints. A cheat the player sets in the console is left alone. Test: `port/vita/tests/run_script_cheat_test.sh`.
+
+**The other mechanism:** scripts can also mark an object with `object_cannot_take_damage`. That mark is part of the game
+state and belongs to one player body, so it does not carry into the next level. If a player takes no damage at all
+(shields never drop), look there instead.
+
+### Checking it on a Vita
+
+1. Play The Silent Cartographer to its end, once watching every cutscene and once skipping them.
+2. Continue into Assault on the Control Room and let enemies kill you. You should die.
+3. Look in `halo.log` for lines starting with `cheats: deathless player`. They say when the script turned it on, and when
+   it was put back. An "on" with no "off" or "put back" after it, in a later level, means there is another cause.
 
 ## Numbered investigation checkpoints
 

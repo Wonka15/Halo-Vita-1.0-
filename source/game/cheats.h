@@ -43,6 +43,16 @@ void cheats_dispose_from_old_map(
 void cheats_update(
 	void);
 
+/* port: a level's scripts may turn deathless_player on (b30 does). These keep
+that to its own level and checkpoints (script_cheat.h) */
+void cheats_deathless_player_set(
+	boolean old_value,
+	boolean by_script);
+void cheats_checkpoint_saved(
+	void);
+void cheats_checkpoint_reverted(
+	void);
+
 /* ---------- globals */
 
 extern struct cheat_globals cheat;

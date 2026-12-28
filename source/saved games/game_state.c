@@ -101,6 +101,7 @@ symbols in this file:
 #include "console.h"
 #include "game_state.h"
 #include "game.h"
+#include "cheats.h"
 #include "tag_files.h"
 #include "cache_files.h"
 #include "scenario.h"
@@ -436,6 +437,9 @@ void game_state_save(
 	game_state_globals.saved_game_valid = (game_state_write_to_file()!=FALSE);
 #endif
 	main_start_time();
+	/* port: the cheats are not in the game state (cheats.c) */
+	if (game_state_globals.saved_game_valid)
+		cheats_checkpoint_saved();
 	game_state_note_event("checkpoint saved");
 
 	return;
@@ -518,6 +522,8 @@ void game_state_revert(
 	}
 	game_state_call_after_load_procs();
 #endif
+	/* port: a cutscene is skipped by a revert: its script's cheat goes too */
+	cheats_checkpoint_reverted();
 
 	return;
 }

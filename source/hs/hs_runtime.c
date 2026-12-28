@@ -280,6 +280,7 @@ symbols in this file:
 #include "saved games/game_state.h"
 #include "text/draw_string.h"
 #include "cseries/errors.h"
+#include "game/cheats.h"
 #include "main/console.h"
 #include "game/game.h"
 
@@ -2249,7 +2250,17 @@ void hs_evaluate_set(
 	}
 	else
 	{
+		boolean old_deathless_player = cheat.deathless_player;
+
 		hs_global_reconcile_write((short)variable->data);
+		/* port: b30's scripts turn this cheat on: told apart from the
+		player's own use of the console (cheats.c) */
+		if (HS_GLOBAL_DESIGNATOR_IS_EXTERNAL(variable->data) &&
+			hs_global_external_get(HS_GLOBAL_DESIGNATOR_TO_INDEX((short)variable->data))->address ==
+				(void *)&cheat.deathless_player)
+		{
+			cheats_deathless_player_set(old_deathless_player, thread->type==_hs_thread_type_script);
+		}
 		if (type==_hs_type_object_list)
 			object_list_add_reference(hs_global_evaluate((short)variable->data));
 
